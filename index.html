@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do A Kick Flip</title>
+<style>
+  @font-face { font-family:'Spectral'; font-weight:600; font-style:normal; font-display:swap; src:url('fonts/spectral-600.woff2') format('woff2'); }
+  @font-face { font-family:'Libre Franklin'; font-weight:400; font-style:normal; font-display:swap; src:url('fonts/librefranklin-400.woff2') format('woff2'); }
+  @font-face { font-family:'Libre Franklin'; font-weight:600; font-style:normal; font-display:swap; src:url('fonts/librefranklin-600.woff2') format('woff2'); }
+
+  :root {
+    --ink:#16181D; --text:#2A2E36; --muted:#596070; --line:#E4E6EB; --wash:#F6F7F9; --accent:#B3261E;
+    --serif:'Spectral', Georgia, serif;
+    --sans:'Libre Franklin', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:var(--sans); font-size:17px; line-height:1.65; color:var(--text); background:#fff; -webkit-font-smoothing:antialiased; }
+  .page { max-width:920px; margin:0 auto; padding:0 24px 56px; }
+  b { font-weight:600; color:var(--ink); }
+  p { margin:0 0 1em; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  img { max-width:100%; height:auto; display:block; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+
+  /* Title block */
+  .hero { text-align:center; padding:64px 0 40px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(2rem, 1.2rem + 3.2vw, 3rem); line-height:1.14; letter-spacing:-0.015em; color:var(--ink); margin:0 auto; max-width:19em; text-wrap:balance; }
+  h1 .sub { display:block; font-size:.62em; line-height:1.3; letter-spacing:-0.005em; margin-top:.45em; color:var(--text); }
+  .buttons { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:30px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:999px; font-size:.95rem; font-weight:600; border:1px solid var(--ink); color:var(--ink); transition:background .15s, color .15s; }
+  .btn svg { width:18px; height:18px; }
+  .btn.solid { background:var(--ink); color:#fff; }
+  .btn:hover { text-decoration:none; background:var(--accent); border-color:var(--accent); color:#fff; }
+
+  /* Key numbers */
+  .facts { display:grid; grid-template-columns:repeat(3, 1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); text-align:center; }
+  .fact { padding:22px 12px; }
+  .fact + .fact { border-left:1px solid var(--line); }
+  .fact .n { font-family:var(--serif); font-weight:600; font-size:2.1rem; line-height:1.1; color:var(--ink); }
+  .fact .l { font-size:.9rem; color:var(--muted); margin-top:4px; }
+
+  /* Sections */
+  section { padding-top:64px; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:1.75rem; line-height:1.2; letter-spacing:-0.01em; color:var(--ink); text-align:center; margin:0 0 28px; }
+  h2::after { content:""; display:block; width:36px; height:3px; border-radius:2px; background:var(--accent); margin:12px auto 0; }
+  .prose { max-width:42em; margin:0 auto; }
+  .prose p:last-child { margin-bottom:0; }
+
+  /* Demo videos */
+  .videos { display:grid; grid-template-columns:repeat(2, 1fr); gap:28px 24px; }
+  .video { display:block; color:inherit; }
+  .video:hover { text-decoration:none; }
+  .thumb { position:relative; aspect-ratio:16 / 9; border-radius:10px; overflow:hidden; background:#000; box-shadow:0 1px 2px rgba(22,24,29,.08), 0 8px 24px rgba(22,24,29,.10); }
+  .thumb img { width:100%; height:100%; object-fit:cover; transition:transform .3s ease; }
+  .video:hover .thumb img { transform:scale(1.03); }
+  .thumb::after {
+    content:""; position:absolute; inset:0; margin:auto; width:60px; height:60px; border-radius:50%;
+    background:rgba(22,24,29,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 6v12l10-6z'/%3E%3C/svg%3E") center / 28px no-repeat;
+    transition:background-color .15s;
+  }
+  .video:hover .thumb::after { background-color:var(--accent); }
+  .caption { font-size:.95rem; color:var(--text); margin:12px 2px 0; }
+  .caption b { margin-right:6px; }
+
+  .feature { margin-bottom:44px; }
+  .feature .thumb { border-radius:14px; box-shadow:0 2px 4px rgba(22,24,29,.08), 0 18px 48px rgba(22,24,29,.16); }
+  .thumb iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .feature .thumb::after, .thumb.playing::after { content:none; }
+  .feature .caption { text-align:center; color:var(--muted); margin-top:14px; }
+  .videos.more { grid-template-columns:repeat(2, 1fr); gap:32px 24px; }
+
+  /* Scenario figures */
+  .figs { display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; margin-bottom:26px; }
+  .figs img { width:100%; aspect-ratio:4 / 3; object-fit:cover; border-radius:10px; }
+
+  /* Table */
+  .table-scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:.97rem; }
+  th, td { padding:11px 16px; text-align:left; border-bottom:1px solid var(--line); }
+  th { font-size:.8rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border-bottom:2px solid var(--ink); }
+  td:first-child { font-weight:600; color:var(--ink); }
+  tbody tr:hover { background:var(--wash); }
+
+  .footer { border-top:1px solid var(--line); margin-top:72px; padding-top:20px; color:var(--muted); font-size:.9rem; text-align:center; }
+
+  @media (max-width:640px) {
+    body { font-size:16px; }
+    .hero { padding:44px 0 32px; }
+    .videos, .videos.more, .figs { grid-template-columns:1fr; }
+    .fact .n { font-size:1.6rem; }
+    .fact .l { font-size:.8rem; }
+    th, td { padding:10px 10px; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <h1>Do A Kick Flip <span class="sub">State-Machine Confusion Attacks on Automotive Liftgate Systems</span></h1>
+
+    <!-- Authors and affiliations go here once supplied. -->
+
+    <div class="buttons">
+      <a class="btn solid" href="https://github.com/DoAKickFlip27/DoAKickFlip27"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>Code &amp; Data</a>
+      <a class="btn" href="https://www.youtube.com/watch?v=V6rKT5INCzg&amp;list=PLDAjgjwZH3zmOoKnDZAg1Jb25UPUEU1Bo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch the Demo</a>
+    </div>
+  </header>
+
+  <div class="video feature">
+    <div class="thumb"><iframe src="https://www.youtube-nocookie.com/embed/V6rKT5INCzg?list=PLDAjgjwZH3zmOoKnDZAg1Jb25UPUEU1Bo&amp;rel=0" title="Demo video: the end-to-end attack in a real-world scenario" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <p class="caption">Demo video: the end-to-end attack in a real-world scenario</p>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><div class="n">12</div><div class="l">vehicle brands affected</div></div>
+    <div class="fact"><div class="n">4</div><div class="l">production vehicles attacked</div></div>
+    <div class="fact"><div class="n">~$115</div><div class="l">portable attack device</div></div>
+  </div>
+
+  <section>
+    <h2>Abstract</h2>
+    <div class="prose">
+      <p>Hands-free power liftgates open and close the trunk with a foot gesture under the rear bumper. We show that this convenience feature is an attack surface for vehicle access. In a <b>state-machine confusion attack</b>, a crafted and precisely timed physical event makes the liftgate's state machine misinterpret the user's intent, so the tailgate <b>appears closed while the vehicle stays unlocked</b>.</p>
+      <p>We validate the vulnerability on OEM modules from 12 vehicle brands and on four production vehicles, and demonstrate an end-to-end attack with a portable device costing about $115. The attack needs no access to in-vehicle networks, no cryptographic credentials, and no digital compromise, and it is imperceptible to the user.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>More Demos</h2>
+    <div class="videos more">
+      <a class="video" data-yt="p4vizR4k6-Q" href="https://www.youtube.com/watch?v=p4vizR4k6-Q" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://i.ytimg.com/vi/p4vizR4k6-Q/hqdefault.jpg" alt=""></div>
+        <p class="caption">Antenna setup: launching the attack</p>
+      </a>
+      <a class="video" data-yt="rh_S2W7DEJc" href="https://www.youtube.com/watch?v=rh_S2W7DEJc" target="_blank" rel="noopener">
+        <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/rh_S2W7DEJc/hqdefault.jpg" alt=""></div>
+        <p class="caption">Antenna setup: result</p>
+      </a>
+      <a class="video" data-yt="oSlaPFutr-s" href="https://www.youtube.com/watch?v=oSlaPFutr-s" target="_blank" rel="noopener">
+        <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/oSlaPFutr-s/hqdefault.jpg" alt=""></div>
+        <p class="caption">Antenna setup: car unlocked after the attack</p>
+      </a>
+      <a class="video" data-yt="PiRWskEJ94o" href="https://www.youtube.com/watch?v=PiRWskEJ94o" target="_blank" rel="noopener">
+        <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/PiRWskEJ94o/hqdefault.jpg" alt=""></div>
+        <p class="caption">Portable device: view 1</p>
+      </a>
+      <a class="video" data-yt="czfrQxW1RAU" href="https://www.youtube.com/watch?v=czfrQxW1RAU" target="_blank" rel="noopener">
+        <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/czfrQxW1RAU/hqdefault.jpg" alt=""></div>
+        <p class="caption">Portable device: view 2</p>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Attack Scenario</h2>
+    <div class="figs">
+      <img loading="lazy" src="images/scenario-01.jpg" alt="Attack scenario, view 1">
+      <img loading="lazy" src="images/scenario-02.jpg" alt="Attack scenario, view 2">
+    </div>
+    <div class="prose">
+      <p>A portable device is hidden near the kick sensor of a parked vehicle, with no wire connection to it. When the driver closes the trunk with a kick gesture, the device stops the latch just short of engaging. The driver walks away from a tailgate that looks closed, and the vehicle is left unlocked. On SUVs and hatchbacks, the trunk opens directly into the cabin.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Affected Vehicles</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Make</th><th>Model (year)</th><th>Sensor supplier</th></tr></thead>
+        <tbody>
+          <tr><td>Audi</td><td>Q5 (2023)</td><td>Huf</td></tr>
+          <tr><td>BMW</td><td>X3 (2018–2021)</td><td>Brose</td></tr>
+          <tr><td>Volkswagen</td><td>Passat (2017–2023)</td><td>Huf</td></tr>
+          <tr><td>Lincoln</td><td>Corsair / Aviator / Continental (2017–2024)</td><td>Brose</td></tr>
+          <tr><td>Buick</td><td>Envision (2021–2023)</td><td>Huf</td></tr>
+          <tr><td>Cadillac</td><td>XT5 (2021–2024)</td><td>Huf</td></tr>
+          <tr><td>GMC</td><td>Acadia (2020–2023)</td><td>Huf</td></tr>
+          <tr><td>Honda</td><td>CR-V (2018–2022)</td><td>Brose</td></tr>
+          <tr><td>Acura</td><td>RDX (2020–2021)</td><td>Brose</td></tr>
+          <tr><td>Mazda</td><td>CX-9 (2020–2023)</td><td>Brose</td></tr>
+          <tr><td>Nissan</td><td>Rogue (2021–2023)</td><td>Brose</td></tr>
+          <tr><td>Lexus</td><td>RX350 (2019–2022)</td><td>Huf</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="footer">Do A Kick Flip &middot; <a href="https://github.com/DoAKickFlip27/DoAKickFlip27">GitHub</a></div>
+
+</div>
+<script>
+  // Small demos play in place: the thumbnail is swapped for a YouTube player on click.
+  document.querySelectorAll('a.video[data-yt]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var t = a.querySelector('.thumb');
+      if (t.classList.contains('playing')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+      f.title = a.querySelector('.caption').textContent;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      t.classList.add('playing');
+      t.replaceChildren(f);
+    });
+  });
+</script>
+</body>
+</html>
